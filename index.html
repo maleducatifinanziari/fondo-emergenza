@@ -518,11 +518,14 @@
        MAILERLITE JS
        ============================================================ -->
   <script>
-    // Dopo l'iscrizione al posto del form compare il messaggio di ringraziamento
+    // Ricorda l'email (solo in questa scheda del browser) per la domanda nella pagina di ringraziamento
+    document.querySelector('.ml-subscribe-form-50066479 form').addEventListener('submit', function () {
+      try { sessionStorage.setItem('mfEmail', this.querySelector('input[type="email"]').value.trim()); } catch (e) {}
+    }, true);
+
+    // Dopo l'iscrizione si va alla pagina di ringraziamento
     function ml_webform_success_50066479() {
-      var $ = ml_jQuery || jQuery;
-      $('.ml-subscribe-form-50066479 .row-success').show();
-      $('.ml-subscribe-form-50066479 .row-form').hide();
+      window.location.href = 'thank-you.html';
     }
   </script>
   <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
