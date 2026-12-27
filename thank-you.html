@@ -293,44 +293,23 @@
 
 
     /* ============================================================
-       DOMANDA MASTERCLASS
+       INVITO: masterclass, poi corso
        ============================================================ */
     .mf-hero { padding-top: 48px; }
     .mf-checkmark { margin-bottom: 20px; }
     .mf-hero-subtitle { margin-bottom: 36px; }
     .mf-hero .mf-card { margin-bottom: 0; }
-    .mf-domanda {
+    .mf-invito {
       background: var(--mf-white); color: var(--mf-navy); border-radius: 20px; border-top: 8px solid var(--mf-blue);
       padding: 36px 32px; margin-bottom: 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
     }
-    .mf-domanda[hidden], .mf-domanda [hidden] { display: none; }
-    .mf-domanda h2 { font-family: var(--mf-font-title); font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
-    .mf-domanda h3 { font-family: var(--mf-font-title); font-size: 24px; color: var(--mf-navy); margin: 24px 0 14px; }
-    .mf-domanda h3, .mf-domanda p { text-wrap: balance; }
-    .mf-domanda p { font-size: 17px; line-height: 1.6; margin-bottom: 10px; }
-    .mf-risposte { display: grid; gap: 10px; }
-    .mf-risposte button {
-      font: 500 16px/1.4 var(--mf-font-body); color: var(--mf-navy); text-align: left; cursor: pointer;
-      background: #eef6fb; border: 2px solid var(--mf-light); border-radius: 12px; padding: 15px 18px; transition: background .2s, border-color .2s;
-    }
-    .mf-risposte button:hover { background: #dcedf8; border-color: var(--mf-blue); }
-    .mf-risposte button:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
-    .mf-risposte button[aria-pressed="true"] { background: var(--mf-navy); border-color: var(--mf-navy); color: var(--mf-white); }
-    .mf-risposte button:disabled { cursor: default; opacity: .75; }
-    .mf-email { display: grid; gap: 10px; margin-top: 18px; text-align: left; }
-    .mf-email label { font-weight: 600; font-size: 16px; }
-    .mf-email input[type="email"] { font: 16px var(--mf-font-body); color: var(--mf-navy); padding: 14px 16px; border: 1px solid #7fa6c2; border-radius: 8px; }
-    .mf-email .mf-consenso { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 13px; line-height: 1.5; cursor: pointer; }
-    .mf-consenso input { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; accent-color: #003a64; }
-    .mf-consenso a { text-decoration: underline; }
-    .mf-email button { font: 700 16px var(--mf-font-body); color: var(--mf-navy); background: #f5c518; border: 0; border-radius: 8px; padding: 16px; cursor: pointer; }
-    .mf-domanda .mf-errore { color: #b00020; font-weight: 600; margin: 14px 0 0; }
-    .mf-domanda .mf-invito { margin: 18px 0 0; }
-    .mf-domanda .mf-nota { font-size: 13px; color: #45627a; margin: 8px 0 0; }
-    .mf-domanda .mf-nota a { text-decoration: underline; }
-    .mf-fatto { outline: none; }
-    .mf-domanda .mf-fatto h3 { color: #2f6418; font-size: 30px; margin-bottom: 8px; }
-    @media (max-width: 560px) { .mf-domanda { padding: 28px 20px; } .mf-hero { padding-top: 36px; } }
+    .mf-invito[hidden] { display: none; }
+    .mf-invito h2 { font-family: var(--mf-font-title); font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+    .mf-invito p { font-size: 17px; line-height: 1.6; margin-bottom: 10px; text-wrap: balance; }
+    .mf-bottone { display: block; margin-top: 22px; padding: 18px; border-radius: 12px; background: #f5c518; color: var(--mf-navy); font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; }
+    .mf-bottone:hover { background: #e6b800; }
+    .mf-bottone:focus-visible { outline: 3px solid var(--mf-navy); outline-offset: 2px; }
+    @media (max-width: 560px) { .mf-invito { padding: 28px 20px; } .mf-hero { padding-top: 36px; } }
   </style>
 </head>
 
@@ -344,36 +323,22 @@
       <h1>La tua guida è <em>in arrivo!</em></h1>
       <p class="mf-hero-subtitle">Tra pochi istanti riceverai una mail con la guida per calcolare il tuo fondo di emergenza.</p>
 
-      <!-- Domanda: chi risponde manifesta interesse per la masterclass -->
-      <div class="mf-domanda" id="domanda">
+      <!-- Invito alla masterclass: visibile fino a martedì 29 dicembre alle 18 -->
+      <div class="mf-invito" id="invito-masterclass" hidden>
         <h2>E se calcolare il tuo fondo di emergenza fosse solo il primo passo?</h2>
-        <p>Per l’inizio del 2027 stiamo preparando qualcosa di nuovo: un contenuto gratuito in cui costruiamo insieme, passo dopo passo, <strong>un piano d’azione per un 2027 di serenità economica.</strong></p>
-        <div id="mf-scelta">
-          <h3 id="mf-titolo-domanda">Ci aiuti a capire con un click cosa vorresti ottenere nel 2027?</h3>
-          <div class="mf-risposte" role="group" aria-labelledby="mf-titolo-domanda">
-            <button type="button" data-risposta="controllo" aria-pressed="false">Maggiore controllo su entrate e spese</button>
-            <button type="button" data-risposta="risparmiare" aria-pressed="false">Risparmiare di più</button>
-            <button type="button" data-risposta="progetti" aria-pressed="false">Realizzare progetti (viaggi, auto, casa)</button>
-            <button type="button" data-risposta="niente-ansia" aria-pressed="false">Niente più ansia per i soldi</button>
-          </div>
-          <!-- Compare solo se non conosciamo già l'email -->
-          <form class="mf-email" id="mf-email" hidden>
-            <label for="mf-email-campo">A quale email ti scriviamo?</label>
-            <input id="mf-email-campo" type="email" required autocomplete="email" placeholder="La Tua Migliore Email">
-            <label class="mf-consenso">
-              <input type="checkbox" required>
-              <span>Ho letto e accetto la normativa sulla <a href="https://www.iubenda.com/privacy-policy/77626781" target="_blank" rel="noopener">Privacy Policy</a> per ricevere il nuovo contenuto e altri contenuti, anche in collaborazione con partner selezionati.</span>
-            </label>
-            <button type="submit">AVVISATEMI</button>
-          </form>
-          <p class="mf-errore" id="mf-errore" role="alert" hidden>Qualcosa non ha funzionato. Riprova tra poco.</p>
-          <p class="mf-invito">Clicca la risposta: nei prossimi giorni riceverai tutti i dettagli sul nuovo contenuto.</p>
-          <p class="mf-nota"><a href="https://www.iubenda.com/privacy-policy/77626781" target="_blank" rel="noopener">Privacy Policy</a></p>
-        </div>
-        <div class="mf-fatto" id="mf-fatto" role="status" tabindex="-1" hidden>
-          <h3>Segnato, grazie!</h3>
-          <p>Nei prossimi giorni riceverai tutti i dettagli sul nuovo contenuto.</p>
-        </div>
+        <p>Con la guida che ricevi via mail scopri quanto ti serve per affrontare gli imprevisti. È già un passo che fanno in pochi. Il difficile arriva dopo: a gennaio parti con tanti buoni propositi ma poi a marzo, se non hai un metodo, tra imprevisti, bollette e altre spese sparisce tutto.</p>
+        <p>Per questo abbiamo preparato una masterclass gratuita: <strong>«Come trovare l'equilibrio perfetto tra risparmiare e godersi la vita»</strong>. In 20 minuti ti spieghiamo il nostro metodo per organizzare le spese senza stress e mettere da parte tutti i mesi per i tuoi progetti.</p>
+        <p><strong>Resta visibile solo fino a martedì 29 dicembre alle 18.</strong></p>
+        <a class="mf-bottone" href="https://youtu.be/SZ7OE7WeQIA" target="_blank" rel="noopener">GUARDA LA MASTERCLASS</a>
+      </div>
+
+      <!-- Invito al corso: visibile dal 29 dicembre alle 18 al 3 gennaio (iscrizioni aperte) -->
+      <div class="mf-invito" id="invito-corso" hidden>
+        <h2>E se il 2027 fosse l'anno in cui non molli dopo un mese?</h2>
+        <p>Con la guida scopri quanto ti serve per affrontare gli imprevisti. Il difficile arriva dopo: portare avanti le buone abitudini anche quando arrivano bollette, imprevisti e giornate storte.</p>
+        <p>Per questo abbiamo creato <strong>«Il Tuo Budget a Prova di Bomba»</strong>, il percorso che unisce pratica e mentalità. Ti aiuta a risparmiare per i tuoi progetti in meno di 20 minuti a settimana, senza rinunciare ai piccoli piaceri della vita.</p>
+        <p><strong>Le iscrizioni chiudono domenica 3 gennaio alle 23:59.</strong></p>
+        <a class="mf-bottone" href="https://budget.maleducatifinanziari.com/?utm_source=thank-you&amp;utm_campaign=fondo-emergenza">SCOPRI IL PERCORSO</a>
       </div>
 
       <div class="mf-card">
@@ -406,68 +371,16 @@
 
   <script>
     (function () {
-      // Codice del form MailerLite "Interesse masterclass 2027" (quello dopo "forms/")
-      // e nome del campo che contiene la risposta
-      var FORM_INTERESSE = '205648101106517307';
-      var CAMPO_RISPOSTA = 'risposta_masterclass';
-
-      var anteprima = location.protocol === 'file:' || location.hostname === 'localhost';
-      var domanda = document.getElementById('domanda');
-
-      var bottoni = [].slice.call(document.querySelectorAll('.mf-risposte button'));
-      var moduloEmail = document.getElementById('mf-email');
-      var campoEmail = document.getElementById('mf-email-campo');
-      var errore = document.getElementById('mf-errore');
-      var fatto = document.getElementById('mf-fatto');
-      var risposta = '', email = '', inCorso = false;
-      try { email = sessionStorage.getItem('mfEmail') || ''; } catch (e) {}
-
-      function blocca(si) {
-        inCorso = si;
-        bottoni.forEach(function (b) { b.disabled = si; });
-        moduloEmail.querySelector('button').disabled = si;
-      }
-
-      function invia() {
-        if (inCorso) return;
-        blocca(true);
-        errore.hidden = true;
-        var dati = new FormData();
-        dati.append('fields[email]', email);
-        dati.append('fields[' + CAMPO_RISPOSTA + ']', risposta);
-        dati.append('ml-submit', '1');
-        dati.append('anticsrf', 'true');
-        var richiesta = !anteprima
-          ? fetch('https://assets.mailerlite.com/jsonp/944524/forms/' + FORM_INTERESSE + '/subscribe', { method: 'POST', body: dati })
-              .then(function (r) { return r.json(); })
-          : Promise.resolve({ success: true }); // solo in anteprima: non parte nessun dato
-        richiesta.then(function (r) {
-          if (!r.success) throw new Error('MailerLite');
-          document.getElementById('mf-scelta').hidden = true;
-          fatto.hidden = false;
-          fatto.focus();
-          try { sessionStorage.removeItem('mfEmail'); } catch (e) {}
-        }).catch(function () {
-          errore.hidden = false;
-          blocca(false);
-        });
-      }
-
-      bottoni.forEach(function (b) {
-        b.addEventListener('click', function () {
-          risposta = b.getAttribute('data-risposta');
-          bottoni.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          if (email) { invia(); return; }
-          moduloEmail.hidden = false;
-          campoEmail.focus();
-        });
-      });
-
-      moduloEmail.addEventListener('submit', function (e) {
-        e.preventDefault();
-        email = campoEmail.value.trim();
-        if (email) invia();
-      });
+      // Il riquadro cambia da solo con la data (ora italiana, a dicembre UTC+1):
+      // masterclass fino al 29 dicembre alle 18, poi corso fino al 3 gennaio, poi niente
+      var FINE_MASTERCLASS = Date.UTC(2026, 11, 29, 17, 0); // 29 dicembre 18:00
+      var FINE_CORSO       = Date.UTC(2027, 0, 3, 23, 0);   // 4 gennaio 00:00
+      var adesso = Date.now();
+      // Per le prove: aggiungere ?fase=masterclass, ?fase=corso o ?fase=chiuso all'indirizzo
+      var fase = (location.search.match(/fase=(masterclass|corso|chiuso)/) || [])[1]
+        || (adesso < FINE_MASTERCLASS ? 'masterclass' : adesso < FINE_CORSO ? 'corso' : 'chiuso');
+      var riquadro = document.getElementById('invito-' + fase);
+      if (riquadro) riquadro.hidden = false;
     })();
   </script>
 
